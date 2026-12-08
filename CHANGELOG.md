@@ -2,6 +2,13 @@
 
 This file is used to list changes made in each version of the freebsd cookbook.
 
+## [2.0.15](https://github.com/sous-chefs/freebsd/compare/v2.0.14...v2.0.15) (2026-12-08)
+
+
+### Bug Fixes
+
+* **ci:** grant PR title validation access ([5e0d138](https://github.com/sous-chefs/freebsd/commit/5e0d138822156cd53fe6c220d02a7634f9bfa752))
+
 ## [2.0.14](https://github.com/sous-chefs/freebsd/compare/v2.0.13...v2.0.14) (2026-08-16)
 
 
