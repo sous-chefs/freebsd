@@ -18,3 +18,9 @@
 #
 
 default['freebsd']['compiletime_portsnap'] = false
+
+default['freebsd']['ports']['repository'] = 'https://git.FreeBSD.org/ports.git'
+default['freebsd']['ports']['revision'] = 'main'
+default['freebsd']['ports']['destination'] = '/usr/ports'
+default['freebsd']['ports']['depth'] = nil
+default['freebsd']['ports']['allow_destructive_update'] = false

@@ -38,6 +38,28 @@ This cookbook will support stable and release [versions](https://www.freebsd.org
 
 ## Usage
 
+### freebsd::ports
+
+Include this recipe to install Git and synchronise the official FreeBSD Ports
+Collection. Set the following attributes under `node['freebsd']['ports']`.
+
+Attribute | Default | Use
+--- | --- | ---
+`repository` | `https://git.FreeBSD.org/ports.git` | Select a local or remote mirror
+`revision` | `main` | Track a quarterly branch or pin a revision
+`destination` | `/usr/ports` | Maintain an alternate tree in an existing parent directory
+`depth` | `nil` | Set a positive clone depth to reduce initial history
+
+Existing checkouts must have a matching origin, clean worktree and history
+that can advance to the requested revision without dropping commits. Resolve
+any differences first. Set `allow_destructive_update` to `true` only when
+Chef may replace the origin and discard local work.
+
+Why-run checks the local checkout but skips the fetch and ancestry check.
+Chef checks history and synchronises the tree in separate operations.
+Avoid concurrent edits and upstream history rewrites between these steps
+because the sync could discard changes made after verification.
+
 ### freebsd::portsnap
 
 This recipe ensures the Ports Collection collection is fully up to date.
